@@ -33,7 +33,7 @@ jeforth.js is the only file in this project. The below two lines generate a Fort
 
 Now we have an object 'vm' which is the Forth virtual machine that has only two Forth words 'coce' and 'end-code'. Use the two words to create your own entire Forth system then. 
 
-#tutorials and documents
+# tutorials and documents
 Find tutorials and documents in [the wiki](https://github.com/hcchengithub/project-k/wiki).
 
 # quick reference
@@ -63,9 +63,10 @@ Get the jeforth VM up and running on variant environments,
 
 Any suggestion or question, use the 'issues' and 'wiki' on this GitHub repository, raise them to [the FigTaiwan forum](https://groups.google.com/forum/?hl=zh-TW#!forum/figtaiwan) or email me at hcchen5600@gmail.com. 
 
-### Happy programming !
-
 # tw
-整理 FigTaiwan 用 JavaScript 寫成的 Forth VM, 只專注在 kernel 使它能在所有的場合（HTML, Node.js, Node-webkit, WSH, HTA）。到處通用反而會迫使 kernel 更精簡、易懂。說明稿直接放在 GitHub > project-k > Wiki，也可以透過 GitHub > project-k > issues 追蹤討論單項問題。
+整理 FigTaiwan 用 JavaScript 寫成的 Forth VM, 只專注在 kernel 使它能適用所有的場合（HTML, Node.js, Node-webkit, WSH, HTA）。這個目的迫使 kernel 必須精簡、易懂。說明稿直接放在 GitHub > project-k > Wiki，透過 GitHub > project-k > issues 追蹤討論單項問題。
 
-> Written with [StackEdit](https://stackedit.io/).
+***
+### Happy programming !
+FigTaiwan H.C. Chen
+hcchen5600@gmail.com
