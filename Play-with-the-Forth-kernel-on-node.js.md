@@ -20,7 +20,7 @@ projectk.js is targeting all JavaScript hosts. i.e. Windows HTA is also a very g
 ### 2). Include projectk.js
 Do the following two lines to create a project-k **VM**. 'jeforth' is 
 a dummy class or constructor name.
-FigTaiwan developed jeforth first during 2011 and I reduced the entire FORTH system down
+FigTaiwan developed jeforth first during 2011 and I rejuvenated the entire FORTH system back
 to a small kernel, that's why.
 
     jeForth = require("./projectk.js").jeForth;
