@@ -36,7 +36,8 @@ stack, and others) and properties (words and dictionary) so it's really
 very easy to handle.
 
 ### 3). Try the Forth basic feature
-jeforth VM knows only two words 'code', 'end-code' at the beginning. Let's try that,
+
+Let's try some project-k VM methods:
 
     vm.dictate("123")
     vm.stack()
