@@ -59,7 +59,7 @@ Test
 
 ![fig-3](https://github.com/hcchengithub/jeforth.3we/wiki/projectk/wiki-projectk-3.JPG)
 
-### 6). Now the virtual machine already knows how to type a string
+### 5). Now the virtual machine already knows how to type a string
 
 So we can start to define new words:
 
@@ -74,7 +74,7 @@ Other than 'type()), there are a
 few more butilt-in functions in the VM you can use in Forth word definitions.
 See below **Built-in functions** and **Global variables** table for all of them. 
 
-### 7). Define the 'words' command 
+### 6). Define the 'words' command 
 
     vm.dictate("code words for(var i=1; i<words.forth.length; i++) type(words.forth[i].name) end-code")
     
@@ -87,7 +87,7 @@ recent vocabularies. This example shows you how to define it. We have only
 4 words so far as shown on the above picture where 'hi' has been redefined
 several times.
 
-### 8). Define the '+' , '.s' , and 's"' commands 
+### 7). Define the '+' , '.s' , and 's"' commands 
  
     vm.dictate("code + push(pop(1)+pop()) end-code")
 
