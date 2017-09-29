@@ -1,3 +1,5 @@
+Play with the forth kernel on python
+
 Play with the Forth kernel projectk.py, a small file.
 
 File
@@ -59,7 +61,7 @@ also the way we feed it an entire Forth source code file (also as a string).
 So we can start to define new words:
 
     vm.dictate("code hi print('Hello World!!') end-code")
-	vm.dictate("hi")
+    vm.dictate("hi")
 
 ![fig-3](https://github.com/hcchengithub/jeforth.3we/wiki/projectk/python-tutor-3.jpg)
 
@@ -101,29 +103,23 @@ Let me know (hcchen5600@gmail.com, hcchen_1471@hotmail.com) if
 you couldn't understand anything of the above 
 examples. Let's see how to improve them. 
 
-# under constructing 
-
 Global variables and Built-in functions
 ===============================
 
-Global variables and built-in functions can be seen and used in code word and 
-colon word definitions.  They are not 
-visible outside the project-k VM. The below tables are necessary to this 
-document but you are encouraged to read the projectk.py source code directly. 
-It's short, interesting and with a lot of comments.
+Global variables and built-in functions can be seen and used in code word and colon word definitions.  They are not visible outside the project-k VM. You are encouraged to read the projectk.py source code directly. It's short, interesting and with a lot of comments.
 
 Global variables
 -------------------
 
 | No.   | Global variable initial definition| Description |
 --------|----------|---------
-| 1  | var vm = this; | Refer to the Forth VM self. |
-| 2  | var wordhash = {}; | Forth words of recent active vocabularies. Find and get the word object through its name at the highest speed. |
-| 3  | var RET=null;| The 'ret' instruction code. It marks the **end** of a colon word. |
-| 4  | var EXIT="";| The 'exit' instruction code. Same effect as 'ret' but used **in** colon definitions (instead of at the **end** of them). |
-| 5  | var stop = false;| The flag to stop the outer loop. |
-| 6 | var newname = "";| The last new word's name. |
-| 7 | var newxt = function(){};| The last new word's executable. |
+| 1  | vm | The project-k module object. |
+| 2  | wordhash = {} | Forth words of recent active vocabularies. Find and get the word object through its name at the highest speed. |
+| 3  | RET=null| The 'ret' instruction code. It marks the **end** of a colon word. |
+| 4  | EXIT=""| The 'exit' instruction code. Same effect as 'ret' but used **in** colon definitions (instead of at the **end** of them). |
+| 5  | stop = False| The flag to stop the outer loop. |
+| 6 | newname = ""| The last new word's name. |
+| 7 | newxt = function() | The last new word's executable. |
 
 Above variables may not found in a traditional Forth system. 
 Following ones are common Forth global variables you probably are 
@@ -131,34 +127,34 @@ very familiar with already .
 
 | No.   | Global variable initial definition| Description |
 --------|----------|---------
-| 8 | var compiling=false; | The conventional flag of the Forth system state which is either compiling or interpreting. |
-|  9 | var ip=0; | The instruction pointer. Always points to the next word when in the inner loop. |
-| 10 | var stack = []; | The data stack. |
-| 11 | var rstack = []; | The return stack. |
-| 12 | var vocs = []; | The vocabulary list. e.g. ['forth','assembler', ...]|
-| 13 | var words = []; | The master word-list. e.g. words['forth'][], words['assembler'][], ... etc. |
-| 14 | var current = "forth"; | The current definition of word-list or vocabulary. |
-| 15 | var context = "forth"; | The recent top priority word-list or vocabulary.|
-| 16 | var order = [context]; | Active vocabularies and their priority order. |
-| 17 | var dictionary=[]; dictionary[0]=0; | The Forth VM memory. |
-| 18 | var here=1; | Index of the Form VM memory. Next free address. |
-| 19 | var tib=""; | The conventional Forth system's Terminal Input Buffer string. |
-| 20 | var ntib=0; | The index of TIB string. |
+| 8 | compiling=False | The conventional flag of the Forth system state which is either compiling or interpreting. |
+|  9 | ip=0 | The instruction pointer. Always points to the next word when in the inner loop. |
+| 10 | stack = [] | The data stack. |
+| 11 | rstack = [] | The return stack. |
+| 12 | vocs = [] | The vocabulary list. e.g. ['forth','assembler', ...]|
+| 13 | words = [] | The master word-list. e.g. words['forth'][], words['assembler'][], ... etc. |
+| 14 | current = "forth" | The current definition of word-list or vocabulary. |
+| 15 | context = "forth" | The recent top priority word-list or vocabulary.|
+| 16 | order = [context] | Active vocabularies and their priority order. |
+| 17 | dictionary=[]; dictionary[0]=0; | The Forth VM memory. |
+| 18 | here=1 | Index of the Form VM memory. Next free address. |
+| 19 | tib="" | The conventional Forth system's Terminal Input Buffer string. |
+| 20 | ntib=0 | The index of TIB string. |
 
 Built-in functions
 ---------------------
 
 | No.   | Built-in function | Description |
 --------|----------|---------
-| 1 | dictate("commands")          | An exported method of the jeforth VM. This is where the Forth VM receives commands from the outside world. |
+| 1 | dictate("commands")          | An exported method of the project-k VM. This is where the Forth VM receives commands from the outside world. |
 | 2 | Word(a[])                    | The common constructor of all Forth words. |
 | 3 | nextstring("delimitor")      | Low level tool to get next string from TIB. |
 | 4 | nexttoken("delimitor")       | High level tool to get next string from TIB. |
-| 5 | panic("msg", boolean:severe) | Prints the error message. |
+| 5 | panic("msg", bool:severe) | Prints the error message. |
 | 6 | reset(void)                  | Reset the Forth VM to avoid hanging up the computer. |
 | 7 | isReDef("name")              | Check if the new word is a re-defined. |
-| 8 | mytypeof(x)                  | Improved version of the JavaScript typeof() function. |
-| 9 | inner(entry, boolean:resuming) | The loop that runs through a colon definition as fast as possible. |
+| 8 | mytypeof(x)                  | N/A, only needed in projectk.js |
+| 9 | inner(entry, bool:resuming) | The loop that runs through a colon definition as fast as possible. |
 | 10 | outer(entry) | The loop that walks through the command string from dictate(). |
 
 Above functions may not be seen in a traditional Forth system 
@@ -176,7 +172,7 @@ words you probably are very familiar with already.
 | 17 | rtos(void\|index) | Similar to tos() but works on the return stack. |
 | 18 | pop(void\|index) | Get and remove a value from the data stack. pop() or pop(0) is the Top of the data stack. |
 | 19 | push(data,volid\|index) | Push a value into the data stack. push(data) or push(data,0) adds the value to the Top of the data stack. |
-| 20 | type("s") | Print the given string to the display. You teach jeforth VM how to do this through the init() exported method. |
+| 20 | type("s") | N/A， for projectk.js only |
 | 21 | last(void) | Gets the last defined Forth word. |
 
 # ─ The End ─
