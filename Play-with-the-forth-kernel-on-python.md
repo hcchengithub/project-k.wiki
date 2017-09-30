@@ -1,5 +1,3 @@
-Play with the forth kernel on python
-
 Play with the Forth kernel projectk.py, a small file.
 
 File
