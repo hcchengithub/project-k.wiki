@@ -26,7 +26,7 @@ projectk.py is targeting all python hosts. Here and now we focus on this one.
 
 ### 2). Include projectk.py
 
-Do the following lines, one after one, to create a project-k **VM** 
+Type in the following lines to create a project-k **VM** 
 object, check it out and list 
 its attributes.
 
