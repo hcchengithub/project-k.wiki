@@ -1,7 +1,9 @@
 ***
-### [Play with the FORTH kernel on jupyter notebook (notebooks.ai)](https://i11-p41507.proxy.notebooks.ai/lab/tree/tutor.ipynb)
 ### [Play with the FORTH kernel on jupyter notebook (mybinder)](https://mybinder.org/v2/gh/hcchengithub/project-k/master?filepath=Play%2520with%2520the%2520FORTH%2520kernel%2520on%2520jupyter%2520notebook.ipynb)
 A 15 minutes tour guide. Play online, nothing required.
+
+[Play with the FORTH kernel on jupyter notebook (notebooks.ai under investigating)](https://i11-p41507.proxy.notebooks.ai/lab/tree/tutor.ipynb)
+
 ***
 ### [[Play with the forth kernel on python]]
 A 15 minutes tour guide. You are supposed to have already installed python and downloaded the small source code file [projectk.py](https://github.com/hcchengithub/project-k/blob/master/projectk.py).
